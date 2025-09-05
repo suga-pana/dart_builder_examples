@@ -1,0 +1,23 @@
+## build.yamlの説明
+# このファイルはDartのbuild_runner用の設定ファイルです。
+
+targets:
+# targets: ビルド対象（ターゲット）を定義します。$default以外にも任意のターゲット名を追加可能です。
+# build_runner実行時に --target オプションで切り替えられます。
+  $default:
+    sources:
+# sources: ターゲット全体でビルド対象となるファイルの範囲を指定します。
+      - lib/**.dart
+    builders:
+# builders: このターゲットで使うビルダーを指定します。
+# フォーマットは <パッケージ名>|<ビルダー名> です。
+# 例: copy_builder|copy_builder のように、パッケージ名とビルダー名が同じ場合は繰り返しに見えます。
+      copy_builder|copy_builder:
+        generate_for:
+# generate_for: sourcesで指定した範囲からさらに絞り込んでビルダーを適用するファイルを指定できます。
+# 今回はsourcesとgenerate_forが一致していますが、異なる指定も可能です。
+          - lib/**.dart
+        options:
+# options: ビルダーに渡す追加オプション。
+# copy_builderでは、prefixオプションを提供しているので、ここで指定しています。
+          prefix: "// DEMO用コピー\n"
